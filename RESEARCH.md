@@ -64,6 +64,7 @@ I chose **regression on the daily total, split by item**.
 
 - **Accuracy:** it cuts the error of the simple guess by about a quarter, and on average it beats the same-weekday averages
   and the per-item regression (it is not the best method in every single canteen: the differences are small).
+  - **On my own data:** on the single hidden week (30 Aug to 5 Sep) three methods were slightly better than my choice: the same-weekday average of all weeks (2.94), the 14-day moving average and the per-item regression (both 3.05), against 3.09 for mine. Over the 4 test weeks mine was better than all of them except the moving average (2.97 vs 2.94). One week is noisy, so I also looked at 4 weeks and at 30 other canteens, where the moving average and my method are the two best. All methods still beat the simple guess.
 - **Honest caveat:** the 14-day moving average x weekday is as good. The two are within about 1% of each other, which is
   smaller than the week-to-week noise, so on accuracy alone I cannot separate them. I did not pick on one lucky week.
 - **Why regression then:** it models the two things I saw in the data directly. The manager can read it as "a normal
