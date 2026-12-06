@@ -156,6 +156,8 @@ print("\n".join(cooking_plan(forecast(orders))))
 Where things are: `canteen/analysis.py` (Part A), `sql/queries.sql` (Part B), `api/app.py` (Part C),
 `canteen/forecast.py` (Part D), `research/compare_methods.py` + `RESEARCH.md` (the research), `tests/` (my tests).
 
+`research/compare_methods.py --study` imports `make()` from `data/generate.py` only to create 30 other test canteens for the comparison. The forecast itself (`canteen/forecast.py`) learns only from the orders and never reads `generate.py`.
+
 ### What I found hard, and how I solved it
 
 - **Two date formats.** `03/08/2026` is 3 August, not 8 March. I try the two exact formats and drop everything else
@@ -163,7 +165,7 @@ Where things are: `canteen/analysis.py` (Part A), `sql/queries.sql` (Part B), `a
 - **Ties.** The README gives a rule for every tie (top items, busiest hour, best item of the day, payment share). I wrote
   one test for each in Python and in SQL, with a tiny database where I can work out the answer by hand.
 - **SQL answers I could not eyeball.** I checked all five queries against the same answers worked out in plain Python on
-  my own data, and they matched.
+  a generated canteen, and they matched.
 - **The forecast.** Six methods looked similar, and the error is mostly the random noise of a few orders per item per
   day. I did not trust one test week, so I repeated the test on 30 other made-up canteens. Two methods ended up within
   1% of each other; `RESEARCH.md` says so and explains why I still chose the regression.
