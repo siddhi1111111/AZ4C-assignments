@@ -27,7 +27,7 @@ from 2026-08-30 to 2026-09-05
 | Same-weekday average (last 4 weeks) | The same, but only the last 4 Mondays |
 | Moving average (14 days) x weekday | Average daily total of the last 14 days, times how busy that weekday usually is, split between items by their share |
 | Regression per item (trend + weekday) | For every item separately: a straight line through time plus a level per weekday (least squares) |
-| **Regression on daily total, split by item** (chosen) | One model for the canteen's total per day: `log(total) = a + b x day + level of the weekday`, then split between items by their share of past sales |
+| **Regression on daily total, split by item** (chosen) | One model for the canteen's total per day: `log( 1 + total) = a + b x day + level of the weekday`, then split between items by their share of past sales |
 
 <!-- RESULTS:START -->
 MAE = average mistake in items, per item per day (lower is better). Besides the hidden week (2026-08-30 to 2026-09-05) I also tested the 3 weeks before it, each time forecasting from the weeks before that week.
